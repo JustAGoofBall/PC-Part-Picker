@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36511.14 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PC Part Picker", "PC Part Picker.csproj", "{945E8F8A-54F9-446F-9530-CB65B5C59EC2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{945E8F8A-54F9-446F-9530-CB65B5C59EC2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{945E8F8A-54F9-446F-9530-CB65B5C59EC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{945E8F8A-54F9-446F-9530-CB65B5C59EC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{945E8F8A-54F9-446F-9530-CB65B5C59EC2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DCDCF9CC-31D7-4A33-A5F4-E118AFEAAE76}
+	EndGlobalSection
+EndGlobal
