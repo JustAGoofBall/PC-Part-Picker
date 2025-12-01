@@ -1,0 +1,15 @@
+@model PC_Part_Picker.Models.Build
+
+@{
+    ViewData["Title"] = "Build Details";
+}
+
+<h1>@Model.Name</h1>
+<p>Total Price: @Model.TotalPrice.ToString("C")</p>
+<h3>Part IDs</h3>
+<ul>
+@foreach (var id in Model.PartIds)
+{
+    <li>@id</li>
+}
+</ul>

@@ -1,0 +1,19 @@
+@model IEnumerable<PC_Part_Picker.Models.Build>
+
+@{
+    ViewData["Title"] = "Builds";
+}
+
+<h1>Builds</h1>
+<div class="list-group">
+    @foreach (var build in Model)
+    {
+        <a asp-action="Details" asp-route-id="@build.Id" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">@build.Name</h5>
+                <small>@build.TotalPrice.ToString("C")</small>
+            </div>
+            <p class="mb-1">Parts: @string.Join(", ", build.Parts.Select(p => p.Name))</p>
+        </a>
+    }
+</div>

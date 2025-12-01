@@ -1,0 +1,101 @@
+@model IEnumerable<PC_Part_Picker.Models.Part>
+
+@{
+    ViewData["Title"] = "Parts";
+}
+
+<div class="container mt-3">
+    <h2>Parts</h2>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="btn btn-sm btn-primary mb-3" asp-controller="Parts" asp-action="Create">Add Part</a>
+    }
+
+    <form asp-controller="Parts" asp-action="Index" method="get" class="row g-2 mb-3">
+        <div class="col-auto">
+            <input type="text" name="category" value="@(Context.Request.Query["category"])" class="form-control" placeholder="Category (e.g., GPU)" />
+        </div>
+        <div class="col-auto">
+            <input type="text" name="socket" value="@(Context.Request.Query["socket"])" class="form-control" placeholder="Socket (optional)" />
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-outline-primary" type="submit">Filter</button>
+        </div>
+    </form>
+
+    <div class="row">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    @{
+                        var imageSrc = !string.IsNullOrWhiteSpace(p.ImagePath) ? p.ImagePath : "/images/placeholder.png";
+                    }
+                    <img src="@imageSrc" class="card-img-top" alt="@p.Name" />
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@p.Name</h5>
+                        <p class="card-text mb-1">@(p.Category?.Name ?? "Uncategorized")</p>
+                        <p class="card-text fw-bold mb-2">@(p.Price.HasValue ? p.Price.Value.ToString("C") : "N/A")</p>
+
+                        <div class="mt-auto d-flex justify-content-between">
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Parts" asp-action="Details" asp-route-id="@p.Id">Details</a>
+
+                            @if (User.Identity?.IsAuthenticated ?? false)
+                            {
+                                <button type="button" class="btn btn-sm btn-primary add-wishlist" data-part="@p.Id">Add</button>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-primary" href="~/Identity/Account/Login">Login to save</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@* Hidden anti-forgery token to read via JS *@
+<form id="af" style="display:none">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+        (function () {
+            function getAntiForgery() {
+                var token = document.querySelector('#af input[name="__RequestVerificationToken"]');
+                return token ? token.value : '';
+            }
+
+            document.querySelectorAll('.add-wishlist').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var partId = btn.getAttribute('data-part');
+                    var token = getAntiForgery();
+
+                    fetch('@Url.Action("AddToWishlist", "Parts")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                            'RequestVerificationToken': token
+                        },
+                        body: new URLSearchParams({ partId: partId })
+                    })
+                    .then(r => r.json())
+                    .then(j => {
+                        if (j.success) {
+                            btn.textContent = 'Saved';
+                            btn.disabled = true;
+                        } else {
+                            alert(j.message ?? 'Could not add to wishlist');
+                        }
+                    })
+                    .catch(() => alert('Network error'));
+                });
+            });
+        })();
+    </script>
+}

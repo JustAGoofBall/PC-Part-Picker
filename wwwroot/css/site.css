@@ -29,3 +29,24 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Carousel image sizing: limit height so it doesn't fill the whole viewport */
+#homeCarousel {
+  max-height: 420px; /* overall max height for the carousel container */
+  overflow: hidden;
+}
+
+#homeCarousel .carousel-item img {
+  height: 420px;          /* fixed image height for consistent slides */
+  width: 100%;
+  object-fit: cover;      /* crop while preserving aspect ratio */
+  display: block;
+}
+
+@media (max-width: 576px) {
+  /* reduce height on small screens */
+  #homeCarousel, #homeCarousel .carousel-item img {
+    height: 220px;
+    max-height: 220px;
+  }
+}

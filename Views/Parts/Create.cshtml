@@ -1,0 +1,45 @@
+﻿@model PC_Part_Picker.Models.Part
+
+@{
+    ViewData["Title"] = "Add Part";
+}
+
+<h2>Add Part</h2>
+
+<form asp-action="Create" asp-controller="Parts" method="post" enctype="multipart/form-data" class="row g-3" id="partForm">
+    @Html.AntiForgeryToken()
+
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId" asp-items="(IEnumerable<SelectListItem>)ViewBag.Categories" class="form-select">
+            <option value="">-- Select existing --</option>
+        </select>
+        <span class="text-danger" asp-validation-for="CategoryId"></span>
+    </div>
+
+    <div class="col-md-2">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Image (optional)</label>
+        <input type="file" name="image" accept="image/*" class="form-control" />
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" asp-controller="Parts" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,19 @@
+@model PC_Part_Picker.Models.Part
+
+@{
+    ViewData["Title"] = "Part Details";
+}
+
+<h1>@Model.Name</h1>
+<div class="row">
+    <div class="col-md-6">
+        @{
+            var imageSrc = !string.IsNullOrWhiteSpace(Model.ImagePath) ? Model.ImagePath : "/images/placeholder.png";
+        }
+        <img src="@imageSrc" class="img-fluid" alt="@Model.Name" />
+    </div>
+    <div class="col-md-6">
+        <h3>@(Model.Category?.Name ?? "Uncategorized")</h3>
+        <p>Price: @(Model.Price.HasValue ? Model.Price.Value.ToString("C") : "N/A")</p>
+    </div>
+</div>

@@ -1,8 +1,74 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <!-- High-end: 5090 image -->
+                        <img src="~/images/5090.jpg" asp-append-version="true" class="d-block w-100" alt="5090 High-end GPU" />
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>High-performance builds</h5>
+                            <p>Featuring the 5090 for top-tier performance.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- Budget-friendly: 9060 XT image -->
+                        <img src="~/images/9060xt.jpeg" asp-append-version="true" class="d-block w-100" alt="9060 XT Budget GPU">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Budget-friendly options</h5>
+                            <p>Great value builds with the 9060 XT.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- Custom: carter gif -->
+                        <img src="~/images/carter-carterpcs.gif" asp-append-version="true" class="d-block w-100" alt="Custom Carter Build">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>Custom aesthetics</h5>
+                            <p>Showcase your style — Carter builds and RGB setups.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+                
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <h1>Welcome to PC Part Picker</h1>
+            <p class="lead">Compare parts, create builds, and pick the best components for your next PC. Use the navigation to start building or browse parts by category.</p>
+            <p>
+                <a class="btn btn-primary me-2" asp-controller="Build" asp-action="Index">Start a Build</a>
+                <a class="btn btn-outline-secondary" asp-controller="Parts" asp-action="Index">Browse Parts</a>
+            </p>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Tips</h5>
+                    <ul>
+                        <li>Check compatibility before adding parts.</li>
+                        <li>Filter by socket, form factor, and power.</li>
+                        <li>Save builds and compare prices.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
